@@ -36,7 +36,7 @@ import java.util.ArrayList;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 class AdapterProperties {
-    private static final boolean DBG = true;
+    private static final boolean DBG = Config.DEBUG;
     private static final boolean VDBG = false;
     private static final String TAG = "BluetoothAdapterProperties";
 

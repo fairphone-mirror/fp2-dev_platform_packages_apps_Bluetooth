@@ -87,7 +87,7 @@ import android.content.Context;
 
 public class QAdapterService extends Service {
     private static final String TAG = "QBluetoothAdapterService";
-    private static final boolean DBG = false;
+    private static final boolean DBG = Config.DEBUG;
     private static final boolean TRACE_REF = true;
 
     //For Debugging only

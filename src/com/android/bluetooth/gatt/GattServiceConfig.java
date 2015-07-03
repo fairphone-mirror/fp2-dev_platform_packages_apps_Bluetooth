@@ -16,11 +16,13 @@
 
 package com.android.bluetooth.gatt;
 
+import android.os.Build;
+
 /**
  * GattService configuration.
  */
 /*package*/ class GattServiceConfig {
-    public static final boolean DBG = true;
+    public static final boolean DBG = Build.TYPE.equals("eng") || Build.TYPE.equals("userdebug");
     public static final boolean VDBG = false;
     public static final String TAG_PREFIX = "BtGatt.";
     public static final boolean DEBUG_ADMIN = true;

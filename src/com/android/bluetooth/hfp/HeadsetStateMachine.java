@@ -51,6 +51,7 @@ import android.content.ServiceConnection;
 import android.content.ActivityNotFoundException;
 import android.media.AudioManager;
 import android.net.Uri;
+import android.os.Build;
 import android.os.IBinder;
 import android.os.Message;
 import android.os.ParcelUuid;
@@ -64,6 +65,7 @@ import android.util.Log;
 import com.android.bluetooth.Utils;
 import com.android.bluetooth.btservice.AdapterService;
 import com.android.bluetooth.btservice.ProfileService;
+import com.android.bluetooth.btservice.Config;
 import com.android.internal.util.IState;
 import com.android.internal.util.State;
 import com.android.internal.util.StateMachine;
@@ -76,7 +78,7 @@ import android.os.SystemProperties;
 
 final class HeadsetStateMachine extends StateMachine {
     private static final String TAG = "HeadsetStateMachine";
-    private static final boolean DBG = Log.isLoggable("Handsfree", Log.VERBOSE);
+    private static final boolean DBG = Config.DEBUG;
     //For Debugging only
     private static int sRefCount=0;
 

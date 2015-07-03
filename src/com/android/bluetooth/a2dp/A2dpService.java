@@ -27,6 +27,7 @@ import android.provider.Settings;
 import android.util.Log;
 import com.android.bluetooth.avrcp.Avrcp;
 import com.android.bluetooth.btservice.ProfileService;
+import com.android.bluetooth.btservice.Config;
 import com.android.bluetooth.Utils;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -38,7 +39,7 @@ import java.util.Map;
  * @hide
  */
 public class A2dpService extends ProfileService {
-    private static final boolean DBG = true;
+    private static final boolean DBG = Config.DEBUG;
     private static final String TAG="A2dpService";
 
     private A2dpStateMachine mStateMachine;

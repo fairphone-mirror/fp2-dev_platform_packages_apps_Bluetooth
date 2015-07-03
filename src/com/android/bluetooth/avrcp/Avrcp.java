@@ -49,6 +49,7 @@ import android.view.KeyEvent;
 import android.content.BroadcastReceiver;
 import com.android.bluetooth.btservice.AdapterService;
 import com.android.bluetooth.btservice.ProfileService;
+import com.android.bluetooth.btservice.Config;
 import com.android.bluetooth.Utils;
 import com.android.internal.util.IState;
 import com.android.internal.util.State;
@@ -71,7 +72,7 @@ import android.net.Uri;
  * support metadata, play status and event notification
  */
 public final class Avrcp {
-    private static final boolean DEBUG = true;
+    private static final boolean DEBUG = Config.DEBUG;
     private static final String TAG = "Avrcp";
 
     private Context mContext;

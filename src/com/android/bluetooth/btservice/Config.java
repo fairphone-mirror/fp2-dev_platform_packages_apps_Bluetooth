@@ -20,6 +20,7 @@ import java.util.ArrayList;
 
 import android.content.Context;
 import android.content.res.Resources;
+import android.os.Build;
 import android.os.SystemProperties;
 import android.util.Log;
 
@@ -38,6 +39,7 @@ import com.android.bluetooth.map.BluetoothMapService;
 
 public class Config {
     private static final String TAG = "AdapterServiceConfig";
+    public final static boolean DEBUG = Build.TYPE.equals("eng") || Build.TYPE.equals("userdebug");
     /**
      * List of profile services.
      */
