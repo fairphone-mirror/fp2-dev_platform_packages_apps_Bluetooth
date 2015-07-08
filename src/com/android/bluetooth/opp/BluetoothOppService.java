@@ -71,7 +71,7 @@ import java.util.ArrayList;
 
 public class BluetoothOppService extends Service {
     private static final boolean D = Constants.DEBUG;
-    private static boolean V;
+    private static final boolean V = Constants.VERBOSE;
 
     private boolean userAccepted = false;
 
@@ -206,7 +206,6 @@ public class BluetoothOppService extends Service {
     }
 
     private void startListener() {
-        V = Log.isLoggable(Constants.TAG, Log.VERBOSE) ? true : false;
         if (V) Log.v(TAG, "startListener");
         if (!mListenStarted) {
             if (mAdapter.isEnabled()) {
@@ -841,9 +840,8 @@ public class BluetoothOppService extends Service {
         info.mVisibility = newVisibility;
 
         if (info.mConfirm == BluetoothShare.USER_CONFIRMATION_PENDING
-            && (newConfirm == BluetoothShare.USER_CONFIRMATION_CONFIRMED ||
-                newConfirm == BluetoothShare.USER_CONFIRMATION_AUTO_CONFIRMED ||
-                newConfirm == BluetoothShare.USER_CONFIRMATION_HANDOVER_CONFIRMED)) {
+                && newConfirm != BluetoothShare.USER_CONFIRMATION_PENDING) {
+            Log.i(TAG, "confirmUpdated = true");
             confirmUpdated = true;
         }
         info.mConfirm = newConfirm;

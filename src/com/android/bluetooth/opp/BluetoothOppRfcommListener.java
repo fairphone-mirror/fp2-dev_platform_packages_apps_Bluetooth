@@ -50,7 +50,8 @@ import android.util.Log;
 public class BluetoothOppRfcommListener {
     private static final String TAG = "BtOppRfcommListener";
 
-    private static final boolean V = Log.isLoggable(Constants.TAG, Log.VERBOSE) ? true : false;
+    private static final boolean D = Constants.DEBUG;
+    private static final boolean V = Constants.VERBOSE;
 
     public static final int MSG_INCOMING_BTOPP_CONNECTION = 100;
 
@@ -116,7 +117,7 @@ public class BluetoothOppRfcommListener {
                             try {
                                 if (V) Log.v(TAG, "Starting RFCOMM listener....");
                                 mBtServerSocket = mAdapter.listenUsingInsecureRfcommWithServiceRecord("OBEX Object Push", BluetoothUuid.ObexObjectPush.getUuid());
-                                if (V) Log.v(TAG, "Started RFCOMM listener....");
+                                if (D) Log.v(TAG, "Started RFCOMM listener....");
                             } catch (IOException e1) {
                                 Log.e(TAG, "Error create RfcommServerSocket " + e1);
                                 serverOK = false;
@@ -146,7 +147,7 @@ public class BluetoothOppRfcommListener {
                         BluetoothSocket clientSocket;
                         while (!mInterrupted) {
                             try {
-                                if (V) Log.v(TAG, "Accepting connection...");
+                                if (D) Log.v(TAG, "Accepting connection...");
                                 if (mBtServerSocket == null) {
                                     
                                 }
@@ -156,7 +157,7 @@ public class BluetoothOppRfcommListener {
                                     
                                 } else {
                                     clientSocket = sSocket.accept();
-                                    if (V) Log.v(TAG, "Accepted connection from "
+                                    if (D) Log.v(TAG, "Accepted connection from "
                                         + clientSocket.getRemoteDevice());
                                 BluetoothOppTransport transport = new BluetoothOppTransport(
                                         clientSocket, BluetoothOppTransport.TYPE_RFCOMM);
