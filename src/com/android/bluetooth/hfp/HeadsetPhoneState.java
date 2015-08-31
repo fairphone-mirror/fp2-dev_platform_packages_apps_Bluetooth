@@ -129,7 +129,10 @@ class HeadsetPhoneState {
 
             if (SubscriptionManager.isValidSubscriptionId(subId)) {
                 mPhoneStateListener = getPhoneStateListener(subId);
-
+		if(mTelephonyManager==null){
+			mListening = false;
+			return;
+		}
                 mTelephonyManager.listen(mPhoneStateListener,
                                          PhoneStateListener.LISTEN_SERVICE_STATE |
                                          PhoneStateListener.LISTEN_SIGNAL_STRENGTHS);
