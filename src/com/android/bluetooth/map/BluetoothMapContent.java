@@ -2224,7 +2224,7 @@ public class BluetoothMapContent {
         Uri uriEmail = Uri.parse(urlEmail);
         BluetoothMapMessageListing bmList = new BluetoothMapMessageListing();
         BluetoothMapMessageListingElement e = null;
-
+        String limit = " ";
         /* Cache some info used throughout filtering */
         FilterInfo fi = new FilterInfo();
         setFilterInfo(fi);
@@ -2233,20 +2233,20 @@ public class BluetoothMapContent {
             fi.msgType = FilterInfo.TYPE_EMAIL;
 
             String where = setWhereFilter(folder, fi, ap);
-            where+= " AND "+ Message.FLAG_LOADED_SELECTION;
+            //where+= " AND "+ Message.FLAG_LOADED_SELECTION;
             Log.d(TAG, "where clause is = " + where);
-            where+= " order by timeStamp desc ";
+            //where+= " order by timeStamp desc ";
            //Fetch only maxListCount emails from  startOffset
            if(ap.getMaxListCount() > 0 && ap.getMaxListCount() < 65536) {
-                where+=" LIMIT "+ap.getMaxListCount();
+               limit += " LIMIT "+ap.getMaxListCount();
            }
            if(ap.getStartOffset() > 0 && ap.getStartOffset() < 65536) {
-                where+=" OFFSET "+ap.getStartOffset();
+               limit += " OFFSET "+ap.getStartOffset();
            }
-           if (V) Log.d(TAG, "where clause is = " + where);
+           if (V) Log.d(TAG, "where clause is = " + where + " limit = " + limit);
            try {
                 Cursor c = mResolver.query(uriEmail,
-                EMAIL_PROJECTION, where + " AND " + Message.FLAG_LOADED_SELECTION, null, "timeStamp desc");
+                EMAIL_PROJECTION, where + " AND " + Message.FLAG_LOADED_SELECTION, null, "timeStamp desc" + limit);
                 if(c == null) {
                    Log.e(TAG, "Cursor is null. Returning from here");
         }
